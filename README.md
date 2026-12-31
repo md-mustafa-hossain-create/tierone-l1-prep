@@ -31,17 +31,30 @@ python build_app.py
 node --check deskready-site/public/services/aiNotes.js
 ```
 
-## Deployment
+## Continuous deployment
 
-The intended deployment path is GitHub main → validation → Firebase Hosting
-(DeskTier and TierOne legacy URL). Firebase Authentication, existing Firestore
-data and rules are outside the Hosting deployment path. Never run a project-wide
-Firebase deploy for website-only changes.
+GitHub Actions is the release path. Every push to `main` that changes the public
+website or Hosting configuration is validated, deployed to temporary preview
+channels, and checked byte-for-byte before publishing to both DeskTier and
+the original TierOne URL. Workflow-only changes and a manually started run
+exercise the preview without releasing to production.
 
-Before enabling automatic deployment, configure a dedicated Firebase Hosting
-deployment credential in GitHub Actions secrets and verify the Hosting
-configurations and full file manifest against production. Do not commit a
-credential or a learner's private API key. The current client Firebase
-configuration in the public HTML is already public on the deployed site.
+[View deployment runs](https://github.com/md-mustafa-hossain-create/tierone-l1-prep/actions/workflows/firebase-hosting.yml).
 
-Use Git history to review or revert website changes.
+The workflow uses keyless Google Workload Identity Federation restricted to this
+repository's main branch and deployment workflow. No long-lived Google key is
+stored on GitHub. Firebase Authentication, Firestore data, rules and the default
+redirecting Hosting site are not deployed by this workflow.
+
+For future changes:
+
+1. Pull `main` and edit the canonical files in `deskready-site/public/`.
+2. Run `python build_app.py` and `python tools/check-site.py`.
+3. Commit and push to GitHub, or merge a tested branch into `main`.
+4. Watch GitHub Actions for the completed release and verify the live website.
+
+If a preview fails, no production release is attempted. Revert a problematic
+change in Git to restore the preceding source version. Do not directly change
+production files in Firebase or deploy the entire project.
+
+Never commit credentials or learner data.
