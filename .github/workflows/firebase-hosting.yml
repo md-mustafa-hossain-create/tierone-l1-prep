@@ -56,7 +56,6 @@ jobs:
           fi
           echo "live=false" >> "$GITHUB_OUTPUT"
       - name: Verify deployment in temporary preview
-        if: steps.release.outputs.live == 'false'
         working-directory: deskready-site
         run: |
           set -euo pipefail
@@ -81,12 +80,24 @@ jobs:
                       raise SystemExit("Preview asset mismatch: " + str(p))
           print("Both preview sites match the GitHub source.")
           PYTHON
-      - name: Publish website only
+      - name: Confirm main has not advanced
         if: steps.release.outputs.live == 'true'
+        id: freshness
+        run: |
+          set -euo pipefail
+          head_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$head_sha" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo 'Newer main commit detected; skipping superseded release.'
+          fi
+      - name: Publish website only
+        if: steps.release.outputs.live == 'true' && steps.freshness.outputs.current == 'true'
         working-directory: deskready-site
         run: firebase deploy --only hosting:desktier,hosting:tierone-prep --project deskready-l1-2026 --non-interactive --message "GitHub ${GITHUB_SHA}"
       - name: Verify live asset bytes after deploy
-        if: steps.release.outputs.live == 'true'
+        if: steps.release.outputs.live == 'true' && steps.freshness.outputs.current == 'true'
         run: |
           set -euo pipefail
           for site in desktier tierone-prep; do
