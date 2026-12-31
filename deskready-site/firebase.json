@@ -16,7 +16,6 @@
   },
   "hosting": [
     {
-      "site": "tierone-prep",
       "public": "public",
       "ignore": [
         "firebase.json",
@@ -42,7 +41,37 @@
             }
           ]
         }
-      ]
+      ],
+      "target": "desktier"
+    },
+    {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, max-age=0, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, max-age=0, must-revalidate"
+            }
+          ]
+        }
+      ],
+      "target": "tierone-prep"
     },
     {
       "site": "deskready-l1-2026",

@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "deskready-l1-2026"
+  },
+  "targets": {
+    "deskready-l1-2026": {
+      "hosting": {
+        "desktier": [
+          "desktier"
+        ],
+        "tierone-prep": [
+          "tierone-prep"
+        ]
+      }
+    }
   }
 }
