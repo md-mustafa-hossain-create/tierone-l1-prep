@@ -85,12 +85,12 @@ jobs:
         id: freshness
         run: |
           set -euo pipefail
-          head_sha=$(git ls-remote origin refs/heads/main | cut -f1)
-          if [[ "$head_sha" == "$GITHUB_SHA" ]]; then
+          git fetch --no-tags origin refs/heads/main
+          if git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deskready-site/public deskready-site/firebase.json deskready-site/.firebaserc; then
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
             echo "current=false" >> "$GITHUB_OUTPUT"
-            echo 'Newer main commit detected; skipping superseded release.'
+            echo 'Newer website files detected; skipping superseded release.'
           fi
       - name: Publish website only
         if: steps.release.outputs.live == 'true' && steps.freshness.outputs.current == 'true'
