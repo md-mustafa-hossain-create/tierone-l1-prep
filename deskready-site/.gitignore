@@ -1,0 +1,11 @@
+# Environment secrets (never commit API keys)
+.env
+.env.local
+.env.*.local
+
+# Firebase local cache / logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+.DS_Store
+node_modules/

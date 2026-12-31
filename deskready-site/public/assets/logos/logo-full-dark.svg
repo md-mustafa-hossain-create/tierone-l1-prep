@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 48" width="216" height="48" fill="none">
+  <rect x="4" y="4" width="40" height="40" rx="10.5" fill="#e8683e"/>
+  <path d="M15.7 19.9L24 13.9L32.3 19.9M15.7 26.6L24 20.6L32.3 26.6M15.7 33.2L24 27.2L32.3 33.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="31.5" font-family="Outfit, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#f5f4f0">Tier<tspan fill="#e8683e">One</tspan></text>
+</svg>
