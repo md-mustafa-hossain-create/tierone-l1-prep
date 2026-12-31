@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 48" width="216" height="48" fill="none">
-  <rect x="4" y="4" width="40" height="40" rx="10.5" fill="#c84b24"/>
-  <path d="M15.7 19.9L24 13.9L32.3 19.9M15.7 26.6L24 20.6L32.3 26.6M15.7 33.2L24 27.2L32.3 33.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="56" y="31.5" font-family="Outfit, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#141413">Tier<tspan fill="#c84b24">One</tspan></text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 56" width="256" height="56" role="img" aria-label="DeskTier IT Support Academy"><g transform="translate(3 4)"><rect width="48" height="48" rx="13" fill="#E97850"/><path d="M12 12h11.3c8.2 0 13.7 5.1 13.7 12s-5.5 12-13.7 12H12z" fill="#211D1B"/><path d="m17.5 19 5 5-5 5m9.2 0h5.5" fill="none" stroke="#FFF5E9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="61" y="29" fill="#211D1B" font-family="Outfit,Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="-1.4">DeskTier<tspan fill="#E97850">.</tspan></text><text x="63" y="44" fill="#211D1B" opacity=".68" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">IT SUPPORT ACADEMY</text></svg>

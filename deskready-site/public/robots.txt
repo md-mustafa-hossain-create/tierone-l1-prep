@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tierone-prep.web.app/sitemap.xml
+Sitemap: https://desktier.web.app/sitemap.xml
