@@ -60,7 +60,10 @@ jobs:
         working-directory: deskready-site
         run: |
           set -euo pipefail
-          firebase hosting:channel:deploy github-ci-check --only desktier,tierone-prep --expires 1d --no-authorized-domains --project deskready-l1-2026 --non-interactive --json > "$RUNNER_TEMP/preview.json"
+          if ! firebase hosting:channel:deploy github-ci-check --only desktier,tierone-prep --expires 1d --no-authorized-domains --project deskready-l1-2026 --non-interactive --json > "$RUNNER_TEMP/preview.json"; then
+            python3 -c 'import json,sys; x=json.load(open(sys.argv[1])); print(x.get("error", "Firebase CLI failed"))' "$RUNNER_TEMP/preview.json"
+            exit 1
+          fi
           python3 - "$RUNNER_TEMP/preview.json" <<'PYTHON'
           import json, pathlib, subprocess, sys, urllib.parse
           result = json.load(open(sys.argv[1]))["result"]
